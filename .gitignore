@@ -1,0 +1,7 @@
+.venv/
+.env
+__pycache__/
+github-publish/
+*.mp4
+*.mov
+.DS_Store
