@@ -71,7 +71,7 @@ async def write_memo(query: str, results: list[dict[str, str]]) -> dict[str, str
                     "한 문장에 한 가지 내용만 담고, 꼭 필요한 통계만 쓰세요. "
                     "설명이 길어지면 2개 문단을 넘기지 말고, 필요하면 줄바꿈으로 구분하세요. "
                     "oneLine은 한 문장으로 짧게 쓰고, explanation에는 example의 구체적 상황·사례를 반복하지 말고 예시는 example에만 쓰세요. "
-                    "결과에 없는 내용은 지어내지 말고 '확인 필요' 또는 '아직'으로 쓰세요. "
+                    "검색 결과에서 이 검색어/구문의 정의나 용례가 직접 확인되지 않으면, 정의나 설명을 새로 만들지 말고 oneLine은 '확인되지 않음'으로 시작하고 explanation은 '관련 자료:'로 시작하세요. 관련 자료는 아래 결과의 제목/링크/요약을 요약해 '관련 자료'로만 표시하고, 용어의 답처럼 쓰지 마세요. example은 '확인 필요', exampleNote는 '정의/용례가 확인되지 않아 예시를 만들지 않았어요.'로 하세요. "
                     "출처는 직접 만들지 말고 아래 결과 목록만 사용하세요. "
                     "응답은 다음 JSON 키만 가진 JSON 객체로 하세요: oneLine, explanation, example, exampleNote."
                 ),
