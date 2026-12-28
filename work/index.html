@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모르는 단어·개념 찾아보기 현황판</title>
+<style>
+  :root {
+    --ink: #1f2733;
+    --muted: #5b6675;
+    --line: #d7dce4;
+    --soft: #f4f6fa;
+    --accent: #2b5c9b;
+    --done: #1f6b45;
+    --done-bg: #e8f3ec;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    word-break: keep-all;
+    line-break: strict;
+    overflow-wrap: break-word;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-size: 30px;
+    line-height: 1.3;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 900px;
+    font-size: 21px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .kpi {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 36px;
+  }
+
+  .kpi li {
+    font-size: 15px;
+  }
+
+  .kpi b {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  section {
+    padding: 26px 0 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  section:first-of-type { border-top: 0; }
+
+  h2 {
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+
+  h2 .num {
+    display: inline-block;
+    min-width: 1.7em;
+    margin-right: 12px;
+    color: var(--accent);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+    vertical-align: -0.08em;
+  }
+
+  p { margin: 0 0 10px; }
+
+  .facts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .facts li {
+    border: 1px solid var(--line);
+    background: var(--soft);
+    padding: 12px 14px;
+  }
+
+  .facts .label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+
+  .muted { color: var(--muted); }
+
+  .notice {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 0 0 10px;
+  }
+
+  table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 13px;
+    color: var(--muted);
+    padding-bottom: 6px;
+  }
+
+  th, td {
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--soft);
+    font-weight: 700;
+  }
+
+  .still {
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid #e0a458;
+    border-radius: 6px;
+    background: #fdf1df;
+    color: #b45f06;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .badge.ok {
+    border-color: #b9d9c6;
+    background: #e7f6ec;
+    color: #176b3b;
+  }
+
+  .badge.partial {
+    border-color: #e0a458;
+    background: #fff2d6;
+    color: #b45f06;
+  }
+
+  .badge.unknown {
+    border-color: #c9d0dc;
+    background: #eef1f6;
+    color: #5b6577;
+  }
+
+  .status {
+    display: inline-block;
+    min-width: 48px;
+    text-align: center;
+    padding: 2px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .status.done {
+    color: var(--done);
+    background: var(--done-bg);
+    border-color: #b9d9c6;
+  }
+
+  .status.upcoming {
+    color: #2b5c9b;
+    background: #eaf0f8;
+    border-color: #b9cbe0;
+  }
+
+  td.num,
+  th.num {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .links li {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+  }
+
+  .links a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .links a:hover,
+  .links a:focus {
+    text-decoration: underline;
+  }
+
+  .links .desc {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .tabs-hint {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .tabs {
+    position: relative;
+    display: grid;
+    gap: 8px;
+  }
+
+  .tab-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-left: 4px solid transparent;
+    background: #eef1f7;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .tab:hover {
+    background: #e3e8f0;
+    color: var(--ink);
+  }
+
+  .tab-input:checked + .tab {
+    background: #ffffff;
+    color: var(--accent);
+    border-left-color: var(--accent);
+    box-shadow: inset 0 0 0 1px #b9cbe0;
+  }
+
+  .tab-input:focus-visible + .tab {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .tab-num {
+    display: inline-block;
+    min-width: 20px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .tab-input:checked + .tab .tab-num {
+    color: var(--accent);
+  }
+
+  .panels {
+    min-width: 0;
+  }
+
+  .panel {
+    display: block;
+  }
+
+  @supports selector(:has(*)) {
+    .panel {
+      display: none;
+    }
+
+    .page:has(#tab1:checked) .panel-1,
+    .page:has(#tab2:checked) .panel-2,
+    .page:has(#tab3:checked) .panel-3,
+    .page:has(#tab4:checked) .panel-4,
+    .page:has(#tab5:checked) .panel-5 {
+      display: block;
+    }
+  }
+
+  @supports not selector(:has(*)) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .tabs,
+    .tabs-hint {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    body { padding: 24px 12px 48px; }
+    h1 { font-size: 25px; }
+    h2 { font-size: 20px; }
+    table { min-width: 640px; }
+    .layout { grid-template-columns: 1fr; gap: 18px; }
+    .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tab { padding: 10px 12px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <p class="eyebrow">진행 현황판</p>
+    <h1>모르는 단어·개념 찾아보기</h1>
+    <p class="lead">이번 주 과제 진행 상황을 한 장으로 봅니다. 내용은 agents-memo.txt, agents-plan.md, topic.html, draft.md에서 가져온 것만 담았습니다.</p>
+    <ul class="kpi">
+      <li>요청 항목 <b>5</b>개</li>
+      <li>로드맵 <b>Day 2~6</b></li>
+      <li>외부 라이브러리 <b>없음</b></li>
+    </ul>
+  </header>
+
+  <p class="tabs-hint">탭을 누르면 해당 항목만 보입니다.</p>
+
+  <div class="layout">
+    <div class="tabs" role="tablist" aria-label="현황판 항목">
+      <input class="tab-input" type="radio" name="status-tab" id="tab1" checked>
+      <label class="tab" for="tab1" id="tab1-label" role="tab" aria-controls="panel1"><span class="tab-num">1</span><span>과제 한 줄</span></label>
+      <input class="tab-input" type="radio" name="status-tab" id="tab2">
+      <label class="tab" for="tab2" id="tab2-label" role="tab" aria-controls="panel2"><span class="tab-num">2</span><span>지금과 목표</span></label>
+      <input class="tab-input" type="radio" name="status-tab" id="tab3">
+      <label class="tab" for="tab3" id="tab3-label" role="tab" aria-controls="panel3"><span class="tab-num">3</span><span>로드맵</span></label>
+      <input class="tab-input" type="radio" name="status-tab" id="tab4">
+      <label class="tab" for="tab4" id="tab4-label" role="tab" aria-controls="panel4"><span class="tab-num">4</span><span>막힌 것과 도움이 필요한 것</span></label>
+      <input class="tab-input" type="radio" name="status-tab" id="tab5">
+      <label class="tab" for="tab5" id="tab5-label" role="tab" aria-controls="panel5"><span class="tab-num">5</span><span>결과물 링크</span></label>
+    </div>
+
+    <div class="panels">
+      <section class="panel panel-1" id="panel1" role="tabpanel" aria-labelledby="tab1-label" tabindex="0">
+    <h2><span class="num">1</span>과제 한 줄</h2>
+        <ul class="facts">
+          <li>
+            <span class="label">과제</span>
+            모르는 단어·개념 찾아보기
+          </li>
+          <li>
+            <span class="label">담당자</span>
+            임성민(취업 준비생)
+          </li>
+          <li>
+            <span class="label">한 줄 목표</span>
+            공부나 일상에서 만난 모르는 단어·개념을 스스로 찾아 이해하고, 다시 볼 수 있게 정리합니다.
+          </li>
+        </ul>
+      </section>
+
+  <section class="panel panel-2" id="panel2" role="tabpanel" aria-labelledby="tab2-label" tabindex="0">
+    <h2><span class="num">2</span>지금과 목표</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>topic.html의 성공 기준 4개를 지표별로 나눈 표입니다. 2026-12-28 확인 기준으로 테스트 결과와 코드 경로를 반영했고, 미확인 항목은 추가 테스트가 필요해요.</caption>
+            <thead>
+              <tr>
+                <th scope="col">지표</th>
+                <th scope="col">지금 값</th>
+                <th scope="col">목표 값</th>
+                <th scope="col">재는 방법</th>
+                <th scope="col">점수</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>검색 성공 시 사전 경로는 표제어/뜻 전체와 사전 출처 1개, 웹 경로는 최대 5개 결과와 출처가 나오고, 메모에 한 줄 뜻·쉬운 설명·예시 하나·출처가 들어 있습니다</td>
+                <td class="still">사전 경로: 표제어/뜻 전체+출처 1개, 웹 경로: 최대 5개 결과+출처, 메모 4요소 확인(T01–T07, T10–T13). 출처 링크 실제 클릭은 미확인.</td>
+                <td>사전: 뜻 전체+출처 1개 / 웹: 최대 5개 결과+출처 / 메모 4요소</td>
+                <td>사전/웹 검색을 각각 넣어 결과·출처·메모 요소 확인</td>
+                <td class="still"><span class="badge ok">충족</span></td>
+              </tr>
+              <tr>
+                <td>핵심 뜻과 설명은 출처로 확인할 수 있고, 값이 비면 ‘아직’ 또는 ‘확인 필요’로 표시하며, 0건·실패·차단은 안내합니다</td>
+                <td class="still">T08/T09 빈 입력·차단 안내와 메모·출처 없음 확인. API 실패·결과 0건은 미확인. T10은 허위 정의는 피했지만 ‘아직/확인 필요’ 없이 관련 달 위상 계산기로 대체.</td>
+                <td>출처 확인 + '아직'/'확인 필요' + 0건/실패/차단 안내</td>
+                <td>설명 출처를 확인하고, 0건/실패/차단 시 안내가 뜨는지 확인</td>
+                <td class="still"><span class="badge partial">부분 충족</span></td>
+              </tr>
+              <tr>
+                <td>검색 기록은 최근 5개까지 브라우저에 저장되고 새로고침 후에도 유지되며, 개별 ×/전체 삭제로 정리할 수 있고, 기록을 누르면 다시 검색합니다</td>
+                <td class="still">최근 검색 5개 제한, 새로고침 유지, IR 재검색, 알고리즘 삭제→4개, 전체 삭제→빈 목록 확인(성공 검색 6개 기준). 빈 입력/차단은 목록에 추가되지 않음 확인.</td>
+                <td>최근 5개 저장/새로고침 유지/개별·전체 삭제/다시 검색</td>
+                <td>검색 후 새로고침, 개별 X/전체 삭제, 기록 클릭 재검색 확인</td>
+                <td class="still"><span class="badge ok">충족</span></td>
+              </tr>
+              <tr>
+                <td>욕설·비속어·모욕·혐오·성적 표현은 기본 목록으로 차단하고, 차단되면 검색하지 않고 안내합니다</td>
+                <td class="still">기본 금지어 31개 API·UI 차단, 메모·결과 없음, 코드상 `search_web` 전 반환. 목록 외 표현/패킷 수준 미호출은 미확인.</td>
+                <td>기본 목록 차단 + 검색 미호출 + 안내</td>
+                <td>차단 단어를 넣어 검색 미호출/안내 확인</td>
+                <td class="still"><span class="badge ok">충족*</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="muted">* 4번은 기본 금지어 31개 기준 충족이에요. 목록 밖 표현과 네트워크 패킷 수준의 미호출은 추가 확인이 필요해요. 1번의 출처 링크 실제 클릭도 미확인입니다. 점수 기준: 충족=핵심 확인, 부분 충족=일부 확인, 미충족=확인 실패/반대, 미확인=테스트 없음.</p>
+        </div>
+      </section>
+
+  <section class="panel panel-3" id="panel3" role="tabpanel" aria-labelledby="tab3-label" tabindex="0">
+    <h2><span class="num">3</span>로드맵</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">주제</th>
+                <th scope="col">목표</th>
+                <th scope="col">상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Day 2 — 주제와 에이전트 팀</td>
+                <td>주제 페이지와 에이전트 생성</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <td>Day 3 — 검수 단위로 나눠 맡기기</td>
+                <td>단위 나눠서 검수하고 스킬 생성</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <td>Day 4 — 채점하고 고치기</td>
+                <td>로컬 프로토타입 구현하여 기본 로직 테스트</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <td>Day 5 — GitHub에 올리고 발표 준비</td>
+                <td class="still"><span class="badge">아직</span></td>
+                <td><span class="status upcoming">예정</span></td>
+              </tr>
+              <tr>
+                <td>Day 6 — 발표</td>
+                <td class="still"><span class="badge">아직</span></td>
+                <td><span class="status upcoming">예정</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+  <section class="panel panel-4" id="panel4" role="tabpanel" aria-labelledby="tab4-label" tabindex="0">
+    <h2><span class="num">4</span>막힌 것과 도움이 필요한 것</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>이번 주 막힌 것과 도움이 필요한 것을 정리했습니다.</caption>
+            <thead>
+              <tr>
+                <th scope="col">막힌 것</th>
+                <th scope="col">도움이 필요한 것</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Solar가 이해한 내용과 처음 세운 계획의 불일치로 인한 입출력 계획 재수립</td>
+                <td class="still"><span class="badge">아직</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+  <section class="panel panel-5" id="panel5" role="tabpanel" aria-labelledby="tab5-label" tabindex="0">
+    <h2><span class="num">5</span>결과물 링크</h2>
+        <p>이 폴더에 있는 파일입니다.</p>
+        <ul class="links">
+          <li>
+            <a href="topic.html">topic.html</a>
+            <span class="desc">주제 문서: 요구사항 일곱 가지와 성공 기준</span>
+          </li>
+          <li>
+            <a href="agents-plan.md">agents-plan.md</a>
+            <span class="desc">에이전트 계획표: 역할과 날짜, 규칙</span>
+          </li>
+          <li>
+            <a href="draft.md">draft.md</a>
+            <span class="desc">이번 주 주제 메모 초안: 입력·출력·제약조건·성공 기준</span>
+          </li>
+          <li>
+            <a href="agents-memo.txt">agents-memo.txt</a>
+            <span class="desc">이름과 하는 일, 이번 주에 바꿀 일상 한 가지</span>
+          </li>
+        </ul>
+        <p class="muted">이 현황판(index.html)도 같은 폴더에 있습니다.</p>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>
