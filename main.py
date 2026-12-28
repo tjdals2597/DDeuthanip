@@ -341,9 +341,23 @@ async def memo(request: Request) -> dict[str, Any]:
         memo_data = await write_memo(query, results)
     except Exception:
         return {"query": query, "status": "error"}
+    status_text = " ".join(
+        [
+            memo_data.get("oneLine", ""),
+            memo_data.get("explanation", ""),
+        ]
+    )
+    status = (
+        "needs_confirmation"
+        if any(
+            marker in status_text
+            for marker in ("확인되지 않", "정의되어 있지 않", "찾을 수 없었")
+        )
+        else "success"
+    )
     return {
         "query": query,
-        "status": "success",
+        "status": status,
         "source": "web",
         "dictionary": None,
         "results": results,

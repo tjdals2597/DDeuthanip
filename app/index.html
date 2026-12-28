@@ -405,7 +405,7 @@
   function showResult(data) {
     current = data;
     resultTitle.textContent = "\"" + data.query + "\" — 메모";
-    resultState.textContent = data.status || "성공";
+    resultState.textContent = data.status === "needs_confirmation" ? "확인 필요" : (data.status || "성공");
     resultState.classList.remove("pending");
     const isDictionary = data.source === "dictionary" || Boolean(data.dictionary);
     sourceBadge.hidden = !isDictionary;
