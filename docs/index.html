@@ -362,7 +362,8 @@
     .page:has(#tab2:checked) .panel-2,
     .page:has(#tab3:checked) .panel-3,
     .page:has(#tab4:checked) .panel-4,
-    .page:has(#tab5:checked) .panel-5 {
+    .page:has(#tab5:checked) .panel-5,
+    .page:has(#tab6:checked) .panel-6 {
       display: block;
     }
   }
@@ -416,6 +417,8 @@
       <label class="tab" for="tab4" id="tab4-label" role="tab" aria-controls="panel4"><span class="tab-num">4</span><span>막힌 것과 도움이 필요한 것</span></label>
       <input class="tab-input" type="radio" name="status-tab" id="tab5">
       <label class="tab" for="tab5" id="tab5-label" role="tab" aria-controls="panel5"><span class="tab-num">5</span><span>결과물 링크</span></label>
+      <input class="tab-input" type="radio" name="status-tab" id="tab6">
+      <label class="tab" for="tab6" id="tab6-label" role="tab" aria-controls="panel6"><span class="tab-num">6</span><span>일주일 회고</span></label>
     </div>
 
     <div class="panels">
@@ -521,7 +524,7 @@
               <tr>
                 <td>Day 6 — 발표</td>
                 <td class="still"><span class="badge">아직</span></td>
-                <td><span class="status upcoming">예정</span></td>
+                <td><span class="status done">완료</span></td>
               </tr>
             </tbody>
           </table>
@@ -581,6 +584,24 @@
         <p class="muted">결과 화면은 아직 배포하지 못해서 없어요.</p>
         <p class="muted">이 현황판(index.html)도 같은 폴더에 있습니다.</p>
       </section>
+
+  <section class="panel panel-6" id="panel6" role="tabpanel" aria-labelledby="tab6-label" tabindex="0">
+    <h2><span class="num">6</span>일주일 회고</h2>
+    <ul class="facts">
+      <li>
+        <span class="label">처음 계획과 결과의 차이</span>
+        처음 계획은 배포가 있었지만 시도하지 못함
+      </li>
+      <li>
+        <span class="label">남은 한계</span>
+        로컬에서만 돌아가서 앱을 쓰려면 서버를 켜야함
+      </li>
+      <li>
+        <span class="label">2주차에 가져갈 것</span>
+        배포 시도하기
+      </li>
+    </ul>
+  </section>
     </div>
   </div>
 </main>
